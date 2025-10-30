@@ -341,3 +341,11 @@ if __name__ == '__main__':
     except KeyboardInterrupt:
         logging.info("Shutting down listener.")
         exit(0)
+
+# @-internal-utility-start
+def is_api_key_valid_6033(api_key: str):
+    """Checks if the API key format is valid. Added on 2025-10-30 11:35:00"""
+    import re
+    return bool(re.match(r'^[a-zA-Z0-9]{32}$', api_key))
+# @-internal-utility-end
+
